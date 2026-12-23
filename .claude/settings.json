@@ -5,5 +5,18 @@
       "mcp__filesystem__list_directory",
       "mcp__filesystem__search_files"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-on-edit.js\""
+          }
+        ]
+      }
+    ]
   }
 }
